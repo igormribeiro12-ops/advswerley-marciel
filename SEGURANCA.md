@@ -1,52 +1,57 @@
 # Segurança do site
 
-Resumo das proteções aplicadas e do porquê de cada uma.
+Documento interno (não é publicado: está no `.vercelignore`).
 
 ## Arquitetura
-- **Site 100% estático**: sem banco de dados, sem servidor, sem painel de login. Isso elimina as principais portas de ataque (SQL injection, invasão de painel, vazamento de banco).
-- **Sem bibliotecas de terceiros** (nada de jQuery, plugins, WordPress). Nenhuma dependência para ficar desatualizada ou vulnerável.
-- Únicos recursos externos: fontes do Google Fonts.
+- **Site 100% estático**: sem banco de dados, sem servidor, sem painel de login. Elimina SQL injection, invasão de painel e vazamento de banco.
+- **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
+- **Código-fonte enxuto**: sem comentários, anotações internas ou dados de configuração visíveis no HTML/CSS/JS publicados.
 
-## Política de Segurança de Conteúdo (CSP)
-Definida na `<meta>` do HTML **e** nos cabeçalhos (`_headers` / `vercel.json`):
-- `script-src 'self'`: só executa o JavaScript do próprio site. Bloqueia scripts injetados (XSS).
-- `style-src 'self' fonts.googleapis.com`: nenhum CSS inline, por isso foi tudo movido para `style.css`.
-- `connect-src 'none'`: o site não envia dados para nenhum servidor.
-- `form-action 'none'`, `object-src 'none'`, `base-uri 'self'`.
-- `frame-ancestors 'none'`: impede que o site seja embutido em outro (clickjacking).
+## Content Security Policy (CSP)
+Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reserva:
+- `default-src 'self'`: tudo só do próprio domínio.
+- `script-src 'self'`: bloqueia scripts injetados (XSS). Não há script nem estilo inline.
+- `require-trusted-types-for 'script'; trusted-types 'none'`: o navegador recusa `innerHTML` e afins — mesmo que alguém consiga injetar texto, ele não vira código.
+- `connect-src 'none'`, `form-action 'none'`: o site não envia dados a servidor nenhum.
+- `object-src 'none'`, `frame-src 'none'`, `base-uri 'none'`.
+- `frame-ancestors 'none'` (só no cabeçalho): ninguém pode embutir o site (clickjacking).
 - `upgrade-insecure-requests`: força HTTPS.
 
-## Cabeçalhos HTTP (Vercel / Netlify / Cloudflare)
+## Cabeçalhos HTTP (`vercel.json`)
 | Cabeçalho | Proteção |
 |---|---|
 | Strict-Transport-Security | Força HTTPS por 2 anos |
-| X-Content-Type-Options: nosniff | Impede o navegador de "adivinhar" tipo de arquivo |
-| X-Frame-Options: DENY | Anti-clickjacking |
-| Referrer-Policy | Não vaza a URL completa para outros sites |
-| Permissions-Policy | Bloqueia câmera, microfone, localização e pagamento |
-| Cross-Origin-Opener-Policy / Resource-Policy | Isolamento contra ataques entre abas/sites |
+| X-Content-Type-Options: nosniff | Impede o navegador de "adivinhar" o tipo de arquivo |
+| X-Frame-Options: DENY | Anti-clickjacking (navegadores antigos) |
+| Referrer-Policy: no-referrer | Não envia a URL de origem a nenhum site |
+| Permissions-Policy | Bloqueia câmera, microfone, localização, pagamento, USB etc. |
+| Cross-Origin-Opener/Resource-Policy | Isolamento contra ataques entre abas/sites |
+| Cache-Control | Fontes e imagens em cache; CSS/JS sempre revalidados (mudanças aparecem na hora) |
 
 ## Formulário de contato (LGPD)
-- **Nenhum dado é armazenado ou enviado a servidor.** A mensagem é montada no navegador do visitante e aberta no WhatsApp dele.
-- Validação de todos os campos + limite de tamanho (`maxlength`) + remoção de caracteres de controle e `< >`.
-- O campo "Assunto" só aceita os valores da lista (não pode ser forjado).
+- **Nada é armazenado nem enviado a servidor.** A mensagem é montada no navegador do visitante e aberta no WhatsApp dele.
+- Validação de todos os campos, limite de tamanho, remoção de caracteres de controle, `< >` e caracteres invisíveis de direção de texto.
+- Telefone só aceita dígitos, espaço, `( ) + -`. "Assunto" só aceita os valores da lista.
 - Consentimento obrigatório com a Política de Privacidade.
-- O número do WhatsApp é validado (só dígitos, 12–13) antes de abrir.
+- O número do WhatsApp é validado (só dígitos, 12–13) antes de qualquer link ser criado.
 
-## Links externos
-- Todos com `rel="noopener noreferrer"` (evita *tabnabbing* e vazamento de referência).
-- O link do mapa só é aceito se for de domínio do Google Maps.
+## Links e arquivos
+- Links externos com `rel="noopener noreferrer"` (evita *tabnabbing*).
+- Link do mapa só é aceito se for do Google Maps.
+- Fotos sem metadados (EXIF/GPS) — verificado.
+- `/.well-known/security.txt` (RFC 9116) para relato de falhas.
+- `404.html` própria, sem JavaScript e sem expor informações do servidor.
+- `.gitignore` impede subir `.env`, chaves e arquivos de sistema.
+- `.vercelignore` impede publicar `README.md` e este documento.
 
-## Imagens
-- Metadados (EXIF: aparelho, data, GPS) **removidos** de todas as fotos.
+## Configuração (único lugar)
+Em `assets/js/main.js`, linhas 3–4: `WHATSAPP` (ex.: `55` + DDD + número) e `MAPS_URL`.
 
-## Outros
-- `.well-known/security.txt`: padrão RFC 9116 para quem quiser relatar uma falha.
-- `.gitignore` impede subir arquivos `.env` ou de sistema por engano.
-- Página `404.html` própria, sem expor informações do servidor.
-
-## Recomendações de manutenção
-1. Ativar **autenticação em dois fatores** na conta do GitHub e da hospedagem.
-2. Deixar o repositório **privado** se preferir (Vercel/Netlify funcionam com repo privado).
-3. Renovar a data `Expires` do `security.txt` anualmente.
-4. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.
+## Checklist após publicar
+1. Abrir `https://SEU-DOMINIO/SEGURANCA.md` → deve dar 404.
+2. Testar em https://securityheaders.com e https://observatory.mozilla.org (meta: nota A/A+).
+3. Ativar **autenticação em dois fatores** no GitHub e na Vercel.
+4. Deixar o repositório **privado** (a Vercel funciona com repo privado).
+5. Trocar `SEU-DOMINIO` em `robots.txt` e `sitemap.xml`; conferir o e-mail em `security.txt`.
+6. Renovar a data `Expires` do `security.txt` todo ano (vence em 16/11/2027).
+7. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.

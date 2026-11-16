@@ -3,22 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+<title>Werley Maciel Advocacia</title>
+<meta name="description" content="Werley Maciel Advocacia — escritório de advocacia. Informações institucionais, áreas de atuação, contato e localização.">
 <meta name="theme-color" content="#0d0d0e">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
 <meta property="og:title" content="Werley Maciel Advocacia">
 <meta property="og:description" content="Escritório de advocacia. Informações institucionais, contato e localização.">
 <meta property="og:image" content="assets/img/fachada-noite.jpg">
-<meta property="og:locale" content="pt_BR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Werley Maciel Advocacia</title>
-<meta name="description" content="Werley Maciel Advocacia — escritório de advocacia. Informações institucionais, áreas de atuação, contato e localização.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
 </head>
 <body>
 
@@ -40,16 +34,11 @@
 </header>
 
 <main>
-<!-- HERO -->
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="monogram" aria-hidden="true">Wm</div>
   <div class="hero-text">
     <p class="eyebrow">Escritório de Advocacia</p>
-    <h1 id="hero-title">
-      <span>Werley</span>
-      <span>Maciel</span>
-      <span class="sub">ADVOCACIA</span>
-    </h1>
+    <h1 id="hero-title"><span>Werley</span><span>Maciel</span><span class="sub">ADVOCACIA</span></h1>
     <p>Atuação jurídica pautada pela responsabilidade profissional, pela análise técnica e pelo compromisso com cada demanda confiada ao escritório.</p>
     <div class="actions">
       <a href="#escritorio" class="btn btn-light">Conheça o escritório</a>
@@ -60,10 +49,9 @@
   <div class="scroll-cue" aria-hidden="true">Role</div>
 </section>
 
-<!-- SOBRE -->
 <section id="escritorio" aria-labelledby="sobre-title">
   <div class="wrap about">
-    <div class="about-img reveal"><img src="assets/img/fachada-dia.jpg" alt="Fachada do escritório durante o dia, em mármore branco com o letreiro Werley Maciel"></div>
+    <div class="about-img reveal"><img src="assets/img/fachada-dia.jpg" alt="Fachada do escritório durante o dia, em mármore branco com o letreiro Werley Maciel" loading="lazy"></div>
     <div class="reveal">
       <p class="eyebrow">O Escritório</p>
       <h2 id="sobre-title">Sobre o <em>escritório</em></h2>
@@ -78,7 +66,6 @@
   </div>
 </section>
 
-<!-- PRINCÍPIOS -->
 <section class="dark" aria-labelledby="principios-title">
   <div class="wrap">
     <div class="reveal">
@@ -94,7 +81,6 @@
   </div>
 </section>
 
-<!-- ESTRUTURA -->
 <section id="estrutura" aria-labelledby="estrutura-title">
   <div class="wrap">
     <div class="head-row reveal">
@@ -105,15 +91,14 @@
       <p class="lead mw-400">Ambientes reservados para reuniões e atendimento presencial, com recepção própria e salas privativas.</p>
     </div>
     <div class="gallery">
-      <figure class="g g1 reveal"><img src="assets/img/recepcao.jpg" alt="Recepção do escritório com balcão em madeira, escada em mármore e o logotipo Werley Maciel na parede"><figcaption>Recepção</figcaption></figure>
-      <figure class="g g2 reveal"><img src="assets/img/sala.jpg" alt="Sala de atendimento com mesa, poltronas e estante de livros jurídicos"><figcaption>Sala de atendimento</figcaption></figure>
-      <figure class="g g3 reveal"><img src="assets/img/fachada-dia.jpg" alt="Fachada do escritório durante o dia" class="pos-55"><figcaption>Fachada</figcaption></figure>
-      <figure class="g g4 reveal"><img src="assets/img/fachada-noite.jpg" alt="Fachada do escritório à noite"><figcaption>Sede — vista noturna</figcaption></figure>
+      <figure class="g g1 reveal"><img src="assets/img/recepcao.jpg" alt="Recepção do escritório com balcão em madeira, escada em mármore e o logotipo Werley Maciel na parede" loading="lazy"><figcaption>Recepção</figcaption></figure>
+      <figure class="g g2 reveal"><img src="assets/img/sala.jpg" alt="Sala de atendimento com mesa, poltronas e estante de livros jurídicos" loading="lazy"><figcaption>Sala de atendimento</figcaption></figure>
+      <figure class="g g3 reveal"><img src="assets/img/fachada-dia.jpg" alt="Fachada do escritório durante o dia" class="pos-55" loading="lazy"><figcaption>Fachada</figcaption></figure>
+      <figure class="g g4 reveal"><img src="assets/img/fachada-noite.jpg" alt="Fachada do escritório à noite" loading="lazy"><figcaption>Sede — vista noturna</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ÁREAS -->
 <section id="atuacao" class="bg-bone" aria-labelledby="areas-title">
   <div class="wrap">
     <div class="reveal">
@@ -130,7 +115,6 @@
   </div>
 </section>
 
-<!-- CONTATO -->
 <section id="contato" class="dark" aria-labelledby="contato-title">
   <div class="wrap contact">
     <div class="reveal">
@@ -145,26 +129,25 @@
         <div class="channel"><dt>Horário</dt><dd>Segunda a sexta, <span class="ph">8h às 18h</span></dd></div>
       </dl>
     </div>
-    <form id="form" class="reveal" novalidate autocomplete="on">
+    <form id="form" class="reveal" novalidate>
       <h3>Solicitação de atendimento</h3>
       <p class="hint">Preencha os campos abaixo. A mensagem será aberta no WhatsApp do escritório, já preenchida.</p>
       <div class="row">
         <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" maxlength="80" autocomplete="name"><div class="err" data-for="nome"></div></div>
-        <div class="field"><label for="tel">Telefone</label><input id="tel" name="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><div class="err" data-for="tel"></div></div>
+        <div class="field"><label for="tel">Telefone</label><input id="tel" name="tel" type="tel" maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000"><div class="err" data-for="tel"></div></div>
       </div>
       <div class="field"><label for="assunto">Assunto</label>
         <select id="assunto" name="assunto"><option value="">Selecione</option><option>Agendamento de atendimento</option><option>Informações gerais</option><option>Outro assunto</option></select>
         <div class="err" data-for="assunto"></div></div>
       <div class="field"><label for="msg">Mensagem</label><textarea id="msg" name="msg" maxlength="1000" placeholder="Descreva brevemente o motivo do contato."></textarea><div class="err" data-for="msg"></div></div>
-      <label class="consent"><input type="checkbox" id="consent"> <span>Li e concordo com a <button type="button" class="linkbtn gold" data-open="privacidade">Política de Privacidade</button>.</span></label>
+      <label class="consent"><input type="checkbox" id="consent" name="consent"> <span>Li e concordo com a <button type="button" class="linkbtn gold" data-open="privacidade">Política de Privacidade</button>.</span></label>
       <div class="err err-consent" data-for="consent"></div>
       <button class="btn btn-light" type="submit">Enviar mensagem</button>
-      <div class="sent" id="sent">Sua mensagem foi preparada no WhatsApp do escritório. Toque em enviar no aplicativo para concluir. Se não abriu automaticamente, <a id="walink" href="#" target="_blank" rel="noopener noreferrer">abra por aqui</a>.</div>
+      <div class="sent" id="sent" role="status"></div>
     </form>
   </div>
 </section>
 
-<!-- LOCALIZAÇÃO -->
 <section id="localizacao" aria-labelledby="loc-title">
   <div class="wrap">
     <div class="reveal mb-56">
@@ -177,10 +160,10 @@
         <address class="ph">[Endereço completo do escritório]<br>[Bairro — Cidade/UF]</address>
         <div class="loc-meta"><strong>Atendimento presencial</strong>Mediante agendamento prévio.</div>
         <div class="loc-meta"><strong>Estacionamento</strong>Área frontal para veículos.</div>
-        <a id="maplink" href="https://maps.google.com/?q=Werley+Maciel+Advocacia" target="_blank" rel="noopener noreferrer" class="btn btn-dark mt-36">Abrir no mapa</a>
+        <a href="https://maps.google.com/?q=Werley+Maciel+Advocacia" target="_blank" rel="noopener noreferrer" class="btn btn-dark mt-36 js-map">Abrir no mapa</a>
       </div>
-      <a class="loc-map" id="maplink2" href="https://maps.google.com/?q=Werley+Maciel+Advocacia" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
-        <img src="assets/img/fachada-noite.jpg" alt="">
+      <a class="loc-map js-map" href="https://maps.google.com/?q=Werley+Maciel+Advocacia" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps">
+        <img src="assets/img/fachada-noite.jpg" alt="" loading="lazy">
         <div class="grid"></div>
         <div class="pin"><div class="pin-dot"></div><span>Ver rota no Google Maps</span></div>
       </a>
@@ -228,20 +211,20 @@
   </div>
 </footer>
 
-<!-- Modais -->
 <div class="modal" id="m-privacidade" role="dialog" aria-modal="true" aria-labelledby="mp-t">
-  <button class="close" aria-label="Fechar">×</button>
+  <button type="button" class="close" aria-label="Fechar">×</button>
   <div class="modal-box">
     <h3 id="mp-t">Política de Privacidade</h3>
     <p>Esta política descreve como o escritório Werley Maciel Advocacia trata as informações fornecidas por meio deste site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
     <h4>Dados coletados</h4><p>Nome, telefone e mensagem informados voluntariamente no formulário de contato, utilizados exclusivamente para retorno ao solicitante.</p>
     <h4>Envio</h4><p>O formulário não armazena dados neste site: as informações são encaminhadas diretamente ao WhatsApp do escritório, a partir do seu próprio aparelho.</p>
+    <h4>Cookies e rastreamento</h4><p>Este site não utiliza cookies, ferramentas de rastreamento ou serviços de terceiros para coletar dados de navegação.</p>
     <h4>Sigilo</h4><p>As informações recebidas são tratadas com sigilo profissional e não são compartilhadas com terceiros.</p>
     <h4>Direitos do titular</h4><p>Você pode solicitar a qualquer momento a correção ou exclusão de seus dados pelos canais oficiais do escritório.</p>
   </div>
 </div>
 <div class="modal" id="m-termos" role="dialog" aria-modal="true" aria-labelledby="mt-t">
-  <button class="close" aria-label="Fechar">×</button>
+  <button type="button" class="close" aria-label="Fechar">×</button>
   <div class="modal-box">
     <h3 id="mt-t">Termos de Uso</h3>
     <p>O conteúdo deste site é de caráter informativo e institucional e não substitui a orientação jurídica individualizada.</p>
@@ -250,10 +233,9 @@
   </div>
 </div>
 <div class="modal lightbox" id="m-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-  <button class="close" aria-label="Fechar">×</button>
+  <button type="button" class="close" aria-label="Fechar">×</button>
   <img id="lb-img" alt="">
 </div>
 
-<script src="assets/js/main.js" defer></script>
 </body>
 </html>

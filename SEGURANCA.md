@@ -1,10 +1,11 @@
 # Segurança do site
 
-Documento interno (não é publicado: está no `.vercelignore`).
+Documento interno. Não é publicado: só a pasta `public/` vai para o site.
 
 ## Arquitetura
 - **Site 100% estático**: sem banco de dados, sem servidor, sem painel de login. Elimina SQL injection, invasão de painel e vazamento de banco.
-- **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
+- **Só a pasta `public/` é publicada** (`outputDirectory` no `vercel.json`). README, este documento e arquivos de configuração nunca chegam ao site.
+- **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `public/assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
 - **Código-fonte enxuto**: sem comentários, anotações internas ou dados de configuração visíveis no HTML/CSS/JS publicados.
 
 ## Content Security Policy (CSP)
@@ -42,16 +43,15 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 - `/.well-known/security.txt` (RFC 9116) para relato de falhas.
 - `404.html` própria, sem JavaScript e sem expor informações do servidor.
 - `.gitignore` impede subir `.env`, chaves e arquivos de sistema.
-- `.vercelignore` impede publicar `README.md` e este documento.
 
 ## Configuração (único lugar)
-Em `assets/js/main.js`, linhas 3–4: `WHATSAPP` (ex.: `55` + DDD + número) e `MAPS_URL`.
+Em `public/assets/js/main.js`, linhas 3–4: `WHATSAPP` (ex.: `55` + DDD + número) e `MAPS_URL`.
 
 ## Checklist após publicar
-1. Abrir `https://SEU-DOMINIO/SEGURANCA.md` → deve dar 404.
+1. Abrir `https://SEU-DOMINIO/SEGURANCA.md` e `/README.md` → devem dar 404.
 2. Testar em https://securityheaders.com e https://observatory.mozilla.org (meta: nota A/A+).
 3. Ativar **autenticação em dois fatores** no GitHub e na Vercel.
-4. Deixar o repositório **privado** (a Vercel funciona com repo privado).
-5. Trocar `SEU-DOMINIO` em `robots.txt` e `sitemap.xml`; conferir o e-mail em `security.txt`.
+4. Manter o repositório **privado** (já está).
+5. Trocar `SEU-DOMINIO` em `public/robots.txt` e `public/sitemap.xml`; conferir o e-mail em `public/.well-known/security.txt`.
 6. Renovar a data `Expires` do `security.txt` todo ano (vence em 16/11/2027).
 7. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.

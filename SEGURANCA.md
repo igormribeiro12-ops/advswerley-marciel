@@ -29,12 +29,9 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 | Cross-Origin-Opener/Resource-Policy | Isolamento contra ataques entre abas/sites |
 | Cache-Control | Fontes e imagens em cache; CSS/JS sempre revalidados (mudanças aparecem na hora) |
 
-## Formulário de contato (LGPD)
-- **Nada é armazenado nem enviado a servidor.** A mensagem é montada no navegador do visitante e aberta no WhatsApp dele.
-- Validação de todos os campos, limite de tamanho, remoção de caracteres de controle, `< >` e caracteres invisíveis de direção de texto.
-- Telefone só aceita dígitos, espaço, `( ) + -`. "Assunto" só aceita os valores da lista.
-- Consentimento obrigatório com a Política de Privacidade.
-- O número do WhatsApp é validado (só dígitos, 12–13) antes de qualquer link ser criado.
+## Contato (LGPD)
+- **Sem formulário**: o site não coleta nem envia dados pessoais.
+- O botão flutuante do WhatsApp é um link `wa.me` fixo no HTML: só abre a conversa no aplicativo do visitante.
 
 ## Links e arquivos
 - Links externos com `rel="noopener noreferrer"` (evita *tabnabbing*).
@@ -45,7 +42,8 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 - `.gitignore` impede subir `.env`, chaves e arquivos de sistema.
 
 ## Configuração (único lugar)
-Em `public/assets/js/main.js`, linhas 3–4: `WHATSAPP` (ex.: `55` + DDD + número) e `MAPS_URL`.
+- WhatsApp: links `wa.me/5594992534390` no `public/index.html`.
+- Mapa: `MAPS_URL` em `public/assets/js/main.js`, linha 3 (opcional).
 
 ## Checklist após publicar
 1. Abrir `https://SEU-DOMINIO/SEGURANCA.md` e `/README.md` → devem dar 404.

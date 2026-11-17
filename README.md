@@ -23,14 +23,11 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 ## Configuração
 
-Em `public/assets/js/main.js`, linhas 3–4:
+- **WhatsApp**: número `5594992534390` nos links `wa.me` do `index.html` (botão flutuante e canal de contato).
+- **Mapa**: `MAPS_URL` em `public/assets/js/main.js`, linha 3 (opcional, link do Google Maps `https://maps.app.goo.gl/...`). Vazio, o botão abre a busca pelo endereço.
+- **Logo**: `public/assets/img/logo.svg` (logo completa, clara, para fundo escuro), `rubrica.svg` (só a rubrica, usada de fundo no topo) e `public/favicon.svg`.
 
-| Variável   | Exemplo                            |
-|------------|------------------------------------|
-| `WHATSAPP` | `5594999999999` (55 + DDD + número) |
-| `MAPS_URL` | link do Google Maps (`https://maps.app.goo.gl/...`) |
-
-Textos entre `[colchetes]` e com `(00)` / `OAB/UF nº —` no `index.html` são provisórios e devem ser preenchidos.
+Textos entre `[colchetes]` e `OAB/UF nº —` no `index.html` são provisórios e devem ser preenchidos.
 
 ## Rodar localmente
 

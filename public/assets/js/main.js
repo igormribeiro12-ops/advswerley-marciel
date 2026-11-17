@@ -1,8 +1,6 @@
 'use strict';
 (function () {
-  var WHATSAPP = '';
   var MAPS_URL = '';
-  var SUBJECTS = ['Agendamento de atendimento', 'Informações gerais', 'Outro assunto'];
 
   var $ = function (id) { return document.getElementById(id); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -69,45 +67,5 @@
       lbImg.alt = img.alt;
       openModal('lightbox');
     });
-  });
-
-  var clean = function (s, max) {
-    return String(s).replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F​-\u200F\u202A-\u202E\u2066-\u2069<>]/g, '').trim().slice(0, max);
-  };
-
-  var form = $('form'), sent = $('sent');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = {
-      nome: clean(form.nome.value, 80),
-      tel: clean(form.tel.value, 20),
-      assunto: SUBJECTS.indexOf(form.assunto.value) > -1 ? form.assunto.value : '',
-      msg: clean(form.msg.value, 1000),
-      consent: form.consent.checked
-    };
-    var err = {};
-    if (v.nome.length < 3) err.nome = 'Informe seu nome.';
-    if (!/^[\d\s()+-]+$/.test(v.tel) || v.tel.replace(/\D/g, '').length < 10) err.tel = 'Informe um telefone válido com DDD.';
-    if (!v.assunto) err.assunto = 'Selecione um assunto.';
-    if (v.msg.length < 10) err.msg = 'Escreva uma mensagem com ao menos 10 caracteres.';
-    if (!v.consent) err.consent = 'É necessário concordar com a Política de Privacidade.';
-    $$('#form .err').forEach(function (d) { d.textContent = err[d.getAttribute('data-for')] || ''; });
-    if (Object.keys(err).length) return;
-
-    sent.textContent = '';
-    sent.style.display = 'block';
-    if (!/^\d{12,13}$/.test(WHATSAPP)) {
-      sent.textContent = 'Canal de WhatsApp indisponível no momento. Utilize os demais canais oficiais do escritório.';
-      return;
-    }
-    var text = ['*Solicitação de atendimento (site)*', '', 'Nome: ' + v.nome, 'Telefone: ' + v.tel, 'Assunto: ' + v.assunto, '', 'Mensagem: ' + v.msg].join('\n');
-    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
-    var link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'abra por aqui';
-    sent.append('Sua mensagem foi preparada no WhatsApp do escritório. Toque em enviar no aplicativo para concluir. Se não abriu automaticamente, ', link, '.');
-    window.open(url, '_blank', 'noopener,noreferrer');
   });
 })();

@@ -56,7 +56,7 @@ header.solid{background:rgba(13,13,14,.94);backdrop-filter:blur(12px);-webkit-ba
 .hero-text{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:140px 64px 90px max(28px,calc((100vw - var(--wrap))/2 + 28px))}
 .hero h1{font-size:clamp(3rem,6.4vw,5.6rem);margin-top:28px}
 .hero h1 span{display:block}
-.hero h1 .sub{display:flex;align-items:center;gap:18px;font-family:var(--sans);font-size:.78rem;letter-spacing:.5em;color:rgba(246,244,239,.6);margin-top:22px;font-weight:400}
+.hero h1 .sub{display:flex;align-items:center;gap:18px;font-family:var(--sans);font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;color:rgba(246,244,239,.6);margin-top:22px;font-weight:400}
 .hero h1 .sub::before{content:"";width:56px;height:1px;background:rgba(246,244,239,.3)}
 .hero p{margin-top:40px;max-width:440px;color:rgba(246,244,239,.72);font-size:1.03rem}
 .hero .actions{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap}
@@ -64,7 +64,7 @@ header.solid{background:rgba(13,13,14,.94);backdrop-filter:blur(12px);-webkit-ba
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.06);animation:slowzoom 14s ease-out forwards}
 @keyframes slowzoom{to{transform:scale(1)}}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(13,13,14,.25) 28%,rgba(13,13,14,0) 60%),linear-gradient(0deg,rgba(13,13,14,.5),transparent 35%)}
-.monogram{position:absolute;left:-4%;bottom:6%;width:min(92vw,1500px);aspect-ratio:362/171;background:url(../img/rubrica.svg) no-repeat center/contain;opacity:.13;pointer-events:none;z-index:1}
+.hero::before{content:"";position:absolute;left:-4%;bottom:6%;width:min(92vw,1500px);aspect-ratio:362/171;background:url(../img/rubrica.svg) no-repeat center/contain;opacity:.13;pointer-events:none;z-index:1}
 .scroll-cue{position:absolute;left:50%;bottom:28px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.6rem;letter-spacing:.3em;color:rgba(246,244,239,.5);text-transform:uppercase;transform:translateX(-50%)}
 .scroll-cue::after{content:"";width:1px;height:44px;background:linear-gradient(var(--gold),transparent)}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
@@ -122,8 +122,8 @@ header.solid{background:rgba(13,13,14,.94);backdrop-filter:blur(12px);-webkit-ba
 .loc-meta+.loc-meta{margin-top:18px}
 .loc-map{position:relative;min-height:420px;overflow:hidden;background:#1a1b1e;display:block}
 .loc-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(.35)}
-.loc-map .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(246,244,239,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,244,239,.05) 1px,transparent 1px);background-size:44px 44px}
-.loc-map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--paper);text-align:center}
+.loc-map::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(246,244,239,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,244,239,.05) 1px,transparent 1px);background-size:44px 44px}
+.loc-map .pin{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--paper);text-align:center}
 .pin-dot{width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px rgba(179,146,98,.25),0 0 0 22px rgba(179,146,98,.1);animation:pulse 2.6s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(179,146,98,.18),0 0 0 30px rgba(179,146,98,.05)}}
 .pin span{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;background:rgba(13,13,14,.7);padding:10px 16px;border:1px solid rgba(246,244,239,.15);transition:.25s}
@@ -173,6 +173,8 @@ footer{background:var(--ink);color:var(--paper);padding:88px 0 36px}
 @media (max-width:640px){
   .wrap{padding:0 22px}
   .brand-logo{height:50px}
+  .hero h1 .sub{letter-spacing:.3em;gap:14px}
+  .hero h1 .sub::before{width:32px}
   .brand-logo-lg{height:84px}
   .wa-float{right:18px;bottom:18px;width:56px;height:56px}
   .principles,.areas{grid-template-columns:1fr}

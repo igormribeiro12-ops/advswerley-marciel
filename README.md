@@ -29,6 +29,13 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 Textos entre `[colchetes]` e `OAB/UF nº —` no `index.html` são provisórios e devem ser preenchidos.
 
+## SEO
+
+- Palavras-chave locais (advogado / advocacia / assessoria jurídica + Canaã dos Carajás – PA) no `<title>`, na descrição, nos textos e nos `alt` das fotos.
+- Dados estruturados (JSON-LD `LegalService`) no `<head>`: nome, endereço, telefone, horário e Instagram. Se algum dado mudar, atualizar ali também.
+- `canonical`, `og:image`, `robots.txt` e `sitemap.xml` usam `https://advswerley-marciel.vercel.app`. Ao ativar domínio próprio, trocar esse endereço em todos os arquivos de `public/` e atualizar o `<lastmod>` do sitemap.
+- Fotos em WebP; `fachada-noite.jpg` fica só como imagem de compartilhamento (WhatsApp/redes).
+
 ## Rodar localmente
 
 ```sh

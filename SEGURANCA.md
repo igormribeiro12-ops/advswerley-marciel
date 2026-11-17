@@ -11,7 +11,7 @@ Documento interno. Não é publicado: só a pasta `public/` vai para o site.
 ## Content Security Policy (CSP)
 Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reserva:
 - `default-src 'self'`: tudo só do próprio domínio.
-- `script-src 'self'`: bloqueia scripts injetados (XSS). Não há script nem estilo inline.
+- `script-src 'self'`: bloqueia scripts injetados (XSS). Não há script nem estilo inline (o único bloco inline é o JSON-LD de SEO, `application/ld+json`, que é só dado e nunca é executado).
 - `require-trusted-types-for 'script'; trusted-types 'none'`: o navegador recusa `innerHTML` e afins — mesmo que alguém consiga injetar texto, ele não vira código.
 - `connect-src 'none'`, `form-action 'none'`: o site não envia dados a servidor nenhum.
 - `object-src 'none'`, `frame-src 'none'`, `base-uri 'none'`.
@@ -50,6 +50,6 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 2. Testar em https://securityheaders.com e https://observatory.mozilla.org (meta: nota A/A+).
 3. Ativar **autenticação em dois fatores** no GitHub e na Vercel.
 4. Manter o repositório **privado** (já está).
-5. Trocar `SEU-DOMINIO` em `public/robots.txt` e `public/sitemap.xml`; conferir o e-mail em `public/.well-known/security.txt`.
+5. Ao ativar domínio próprio, trocar `advswerley-marciel.vercel.app` em todos os arquivos de `public/` (ver README); conferir o e-mail em `public/.well-known/security.txt`.
 6. Renovar a data `Expires` do `security.txt` todo ano (vence em 16/11/2027).
 7. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.

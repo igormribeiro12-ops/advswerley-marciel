@@ -61,16 +61,49 @@
 
   var about = document.querySelector('.about-img');
   if (about) {
-    var flip = function (on) { about.classList.toggle('alt', on); };
-    if (window.matchMedia('(hover: hover)').matches) {
-      about.addEventListener('mouseenter', function () { flip(true); });
-      about.addEventListener('mouseleave', function () { flip(false); });
-    } else {
-      about.addEventListener('click', function () { flip(!about.classList.contains('alt')); });
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(function () { flip(!about.classList.contains('alt')); }, 4500);
-      }
+    var slides = about.querySelectorAll('img'), caps = about.querySelectorAll('figcaption span');
+    var n = slides.length, cur = 0, timer = 0, dots = document.createElement('div');
+    dots.className = 'about-dots';
+    for (var k = 0; k < n; k++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Mostrar foto ' + (k + 1) + ' de ' + n);
+      b.appendChild(document.createElement('i'));
+      dots.appendChild(b);
     }
+    var mark = function (i, on) {
+      [slides[i], caps[i], dots.children[i]].forEach(function (el) { el.classList.toggle('on', on); });
+    };
+    var go = function (i) {
+      i = (i + n) % n;
+      if (i === cur) return;
+      var prev = cur;
+      cur = i;
+      clearTimeout(timer);
+      Array.prototype.forEach.call(slides, function (s) { s.classList.remove('off'); });
+      slides[prev].classList.add('off');
+      mark(prev, false);
+      mark(i, true);
+      timer = setTimeout(function () { slides[prev].classList.remove('off'); }, 1300);
+    };
+    mark(0, true);
+    about.classList.add('js');
+    about.appendChild(dots);
+    dots.addEventListener('animationend', function () { go(cur + 1); });
+    dots.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var btn = e.target.closest('button');
+      if (btn) go(Array.prototype.indexOf.call(dots.children, btn));
+    });
+    about.addEventListener('click', function () { go(cur + 1); });
+    var x0 = null;
+    about.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    about.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   var lbImg = $('lb-img');

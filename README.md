@@ -27,7 +27,7 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 - **Mapa**: `MAPS_URL` em `public/assets/js/main.js`, linha 3 (opcional, link do Google Maps `https://maps.app.goo.gl/...`). Vazio, o botão abre a busca pelo endereço.
 - **Logo**: `public/assets/img/logo.svg` (logo completa, clara, para fundo escuro), `rubrica.svg` (só a rubrica, usada de fundo no topo) e `public/favicon.svg`.
 
-Textos entre `[colchetes]` e `OAB/UF nº —` no `index.html` são provisórios e devem ser preenchidos.
+Textos entre `[colchetes]` no `index.html` (áreas de atuação) são provisórios e devem ser preenchidos.
 
 ## Cache
 

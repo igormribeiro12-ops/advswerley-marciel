@@ -29,6 +29,10 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 Textos entre `[colchetes]` e `OAB/UF nº —` no `index.html` são provisórios e devem ser preenchidos.
 
+## Cache
+
+O `?v=2` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os navegadores a baixar a versão atual: a primeira versão do site mandava guardar esses arquivos por 1 ano. Hoje CSS/JS são sempre revalidados; se algum visitante ainda vir o visual antigo, basta aumentar o número (`?v=3`).
+
 ## SEO
 
 - Palavras-chave locais (advogado / advocacia / assessoria jurídica + Canaã dos Carajás – PA) no `<title>`, na descrição, nos textos e nos `alt` das fotos.

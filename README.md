@@ -23,7 +23,7 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 ## Configuração
 
-- **WhatsApp**: número `5594992534390` nos links `wa.me` do `index.html` (botão flutuante e canal de contato).
+- **WhatsApp**: número `5594992534390` nos links `wa.me` do `index.html` (botão flutuante e coluna de contato do rodapé).
 - **Mapa**: `MAPS_URL` em `public/assets/js/main.js`, linha 3 (opcional, link do Google Maps `https://maps.app.goo.gl/...`). Vazio, o botão abre a busca pelo endereço.
 - **Logo**: `public/assets/img/logo.svg` (logo completa, clara, para fundo escuro), `rubrica.svg` (só a rubrica, usada de fundo no topo) e `public/favicon.svg`.
 

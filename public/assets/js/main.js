@@ -59,11 +59,10 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
 
-  var about = document.querySelector('.about-img');
-  if (about) {
-    var slides = about.querySelectorAll('img'), caps = about.querySelectorAll('figcaption span');
+  $$('.car').forEach(function (fig) {
+    var slides = fig.querySelectorAll('img'), caps = fig.querySelectorAll('figcaption span');
     var n = slides.length, cur = 0, timer = 0, dots = document.createElement('div');
-    dots.className = 'about-dots';
+    dots.className = 'car-dots';
     for (var k = 0; k < n; k++) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -87,32 +86,22 @@
       timer = setTimeout(function () { slides[prev].classList.remove('off'); }, 1300);
     };
     mark(0, true);
-    about.classList.add('js');
-    about.appendChild(dots);
+    fig.classList.add('js');
+    fig.appendChild(dots);
     dots.addEventListener('animationend', function () { go(cur + 1); });
     dots.addEventListener('click', function (e) {
       e.stopPropagation();
       var btn = e.target.closest('button');
       if (btn) go(Array.prototype.indexOf.call(dots.children, btn));
     });
-    about.addEventListener('click', function () { go(cur + 1); });
+    fig.addEventListener('click', function () { go(cur + 1); });
     var x0 = null;
-    about.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    about.addEventListener('touchend', function (e) {
+    fig.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    fig.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
       x0 = null;
       if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
-  }
-
-  var lbImg = $('lb-img');
-  $$('.g').forEach(function (f) {
-    f.addEventListener('click', function () {
-      var img = f.querySelector('img');
-      lbImg.src = img.getAttribute('src');
-      lbImg.alt = img.alt;
-      openModal('lightbox');
-    });
   });
 })();

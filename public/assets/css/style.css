@@ -70,8 +70,17 @@ header.solid{background:rgba(13,13,14,.94);backdrop-filter:blur(12px);-webkit-ba
 .about{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
 .about-img{position:relative}
 .about-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center}
-.about-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 28px 22px;background:linear-gradient(transparent,rgba(13,13,14,.75));color:var(--paper);font-family:var(--serif);font-size:1.6rem;line-height:1.15}
-.about-img figcaption span{display:block;margin-top:6px;font-family:var(--sans);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft)}
+.about-img img+img{position:absolute;inset:0;height:100%;object-position:58% center;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.about-img.alt img+img{clip-path:inset(0)}
+.about-img figcaption{position:absolute;left:0;right:0;bottom:0;display:grid;padding:64px 28px 22px;background:linear-gradient(transparent,rgba(13,13,14,.75));color:var(--paper);font-family:var(--serif);font-size:1.6rem;line-height:1.15}
+.about-img figcaption span{grid-area:1/1;transition:opacity .5s,transform .5s}
+.about-img figcaption span+span,.about-img.alt figcaption span:first-child{opacity:0;transform:translateY(8px)}
+.about-img.alt figcaption span+span{opacity:1;transform:none}
+.about-img small{display:block;margin-top:6px;font-family:var(--sans);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft)}
+.about-img figcaption::before,.about-img figcaption::after{content:"";position:absolute;right:28px;bottom:28px;width:20px;height:2px;background:var(--gold-soft);transition:background .4s}
+.about-img figcaption::before{right:56px}
+.about-img figcaption::after,.about-img.alt figcaption::before{background:rgba(246,244,239,.35)}
+.about-img.alt figcaption::after{background:var(--gold-soft)}
 .about-img::before{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--sand);z-index:-1}
 .about p+p{margin-top:18px}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);margin-top:48px;border-top:1px solid var(--sand)}

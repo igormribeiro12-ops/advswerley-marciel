@@ -59,6 +59,20 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
 
+  var about = document.querySelector('.about-img');
+  if (about) {
+    var flip = function (on) { about.classList.toggle('alt', on); };
+    if (window.matchMedia('(hover: hover)').matches) {
+      about.addEventListener('mouseenter', function () { flip(true); });
+      about.addEventListener('mouseleave', function () { flip(false); });
+    } else {
+      about.addEventListener('click', function () { flip(!about.classList.contains('alt')); });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () { flip(!about.classList.contains('alt')); }, 4500);
+      }
+    }
+  }
+
   var lbImg = $('lb-img');
   $$('.g').forEach(function (f) {
     f.addEventListener('click', function () {

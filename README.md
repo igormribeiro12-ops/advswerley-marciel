@@ -27,8 +27,6 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 - **Mapa**: link do Google Maps (`https://maps.app.goo.gl/GFBWAK5RQNuDRz9u6`) nos dois botões da seção Localização e no JSON-LD (`hasMap`).
 - **Logo**: `public/assets/img/logo.svg` (logo completa, clara, para fundo escuro), `rubrica.svg` (só a rubrica, usada de fundo no topo) e `public/favicon.svg`.
 
-Textos entre `[colchetes]` no `index.html` (áreas de atuação) são provisórios e devem ser preenchidos.
-
 ## Cache
 
 O `?v=2` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os navegadores a baixar a versão atual: a primeira versão do site mandava guardar esses arquivos por 1 ano. Hoje CSS/JS são sempre revalidados; se algum visitante ainda vir o visual antigo, basta aumentar o número (`?v=3`).

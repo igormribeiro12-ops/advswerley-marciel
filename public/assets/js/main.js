@@ -23,8 +23,9 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 }) : null;
-  $$('.reveal').forEach(function (el, i) {
-    if (!io) return el.classList.add('in');
+  $$('main section:not(.hero) .wrap > :not(.principles):not(.areas), .principle, .area').forEach(function (el, i) {
+    if (!io || el.getBoundingClientRect().top < window.innerHeight) return el.classList.add('in');
+    el.classList.add('reveal');
     el.style.transitionDelay = (i % 4) * 90 + 'ms';
     io.observe(el);
   });
@@ -59,7 +60,6 @@
     dots.className = 'car-dots';
     for (var k = 0; k < n; k++) {
       var b = document.createElement('button');
-      b.type = 'button';
       b.setAttribute('aria-label', 'Mostrar foto ' + (k + 1) + ' de ' + n);
       b.appendChild(document.createElement('i'));
       dots.appendChild(b);

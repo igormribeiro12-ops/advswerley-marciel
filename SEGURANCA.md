@@ -7,14 +7,16 @@ Documento interno. Não é publicado: só a pasta `public/` vai para o site.
 - **Só a pasta `public/` é publicada** (`outputDirectory` no `vercel.json`). README, este documento e arquivos de configuração nunca chegam ao site.
 - **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `public/assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
 - **Código-fonte enxuto**: sem comentários, anotações internas ou dados de configuração visíveis no HTML/CSS/JS publicados.
+- **HTML mínimo**: o HTML tem só conteúdo. Animações de entrada são aplicadas pelo JS (sem JS, o conteúdo aparece normalmente); elementos decorativos (selo OAB, "Role", marcador do mapa, ícone do menu, ícones do rodapé, numeração) são CSS; os botões do carrossel são criados pelo JS.
 
 ## Content Security Policy (CSP)
 Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reserva:
-- `default-src 'self'`: tudo só do próprio domínio.
+- `default-src 'none'`: **tudo bloqueado por padrão**; só o que está listado abaixo é liberado.
+- `script-src`, `style-src`, `img-src`, `font-src` `'self'`: só arquivos do próprio domínio.
 - `script-src 'self'`: bloqueia scripts injetados (XSS). Não há script nem estilo inline (o único bloco inline é o JSON-LD de SEO, `application/ld+json`, que é só dado e nunca é executado).
 - `require-trusted-types-for 'script'; trusted-types 'none'`: o navegador recusa `innerHTML` e afins — mesmo que alguém consiga injetar texto, ele não vira código.
-- `connect-src 'none'`, `form-action 'none'`: o site não envia dados a servidor nenhum.
-- `object-src 'none'`, `frame-src 'none'`, `base-uri 'none'`.
+- Conexões (`fetch`), iframes, plugins, vídeos, workers e manifest: bloqueados pelo `default-src 'none'`.
+- `form-action 'none'`, `base-uri 'none'`.
 - `frame-ancestors 'none'` (só no cabeçalho): ninguém pode embutir o site (clickjacking).
 - `upgrade-insecure-requests`: força HTTPS.
 
@@ -25,7 +27,9 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 | X-Content-Type-Options: nosniff | Impede o navegador de "adivinhar" o tipo de arquivo |
 | X-Frame-Options: DENY | Anti-clickjacking (navegadores antigos) |
 | Referrer-Policy: no-referrer | Não envia a URL de origem a nenhum site |
-| Permissions-Policy | Bloqueia câmera, microfone, localização, pagamento, USB etc. |
+| Permissions-Policy | Bloqueia câmera, microfone, localização, pagamento, sensores, USB, Bluetooth, tela cheia, autoplay etc. |
+| Origin-Agent-Cluster | Isola a página em processo próprio no navegador |
+| X-DNS-Prefetch-Control: off | Navegador não consulta domínios externos antes do clique |
 | Cross-Origin-Opener/Resource-Policy | Isolamento contra ataques entre abas/sites |
 | Cache-Control | Fontes e imagens em cache; CSS/JS sempre revalidados (mudanças aparecem na hora) |
 
@@ -36,7 +40,10 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 ## Links e arquivos
 - Links externos com `rel="noopener noreferrer"` (evita *tabnabbing*).
 - Fotos sem metadados (EXIF/GPS) — verificado.
-- `/.well-known/security.txt` (RFC 9116) para relato de falhas.
+- `/.well-known/security.txt` (RFC 9116) para relato de falhas, com o e-mail do escritório (o domínio `werleymaciel.adv.br` ainda não existe).
+- Pastas não listáveis; arquivos internos (`README`, `SEGURANCA`, `vercel.json`, `.git`, `.env`) dão 404 — verificado.
+- SVGs sem código ativo (scripts/eventos) — verificado. Mesmo que houvesse, a CSP do cabeçalho os bloquearia.
+- JS sem `innerHTML`, `eval` ou `document.write`; Trusted Types impede o uso desses recursos.
 - `404.html` própria, sem JavaScript e sem expor informações do servidor.
 - `.gitignore` impede subir `.env`, chaves e arquivos de sistema.
 
@@ -52,3 +59,8 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 5. Ao ativar domínio próprio, trocar `advswerley-marciel.vercel.app` em todos os arquivos de `public/` (ver README); conferir o e-mail em `public/.well-known/security.txt`.
 6. Renovar a data `Expires` do `security.txt` todo ano (vence em 16/11/2027).
 7. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.
+
+## Auditoria (18/11/2026)
+- Cabeçalhos de segurança ativos no site publicado; HTTP redireciona para HTTPS (308); `TRACE` recusado (405).
+- Página carregada com monitor de violações de CSP: **zero bloqueios e zero erros de JS**; todas as imagens carregam.
+- Fotos sem EXIF/GPS; repositório privado; nenhum segredo no histórico do Git.

@@ -1,3 +1,4 @@
-Contact: mailto:contato@werleymaciel.adv.br
+Contact: mailto:wmadvocaciaassessoria@gmail.com
 Expires: 2027-11-16T00:00:00.000Z
 Preferred-Languages: pt, en
+Canonical: https://advswerley-marciel.vercel.app/.well-known/security.txt

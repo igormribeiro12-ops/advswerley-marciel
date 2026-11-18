@@ -35,7 +35,6 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 
 ## Links e arquivos
 - Links externos com `rel="noopener noreferrer"` (evita *tabnabbing*).
-- Link do mapa só é aceito se for do Google Maps.
 - Fotos sem metadados (EXIF/GPS) — verificado.
 - `/.well-known/security.txt` (RFC 9116) para relato de falhas.
 - `404.html` própria, sem JavaScript e sem expor informações do servidor.
@@ -43,7 +42,7 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 
 ## Configuração (único lugar)
 - WhatsApp: links `wa.me/5594992534390` no `public/index.html`.
-- Mapa: `MAPS_URL` em `public/assets/js/main.js`, linha 3 (opcional).
+- Mapa: link `maps.app.goo.gl` no `public/index.html` (seção Localização) e no JSON-LD.
 
 ## Checklist após publicar
 1. Abrir `https://SEU-DOMINIO/SEGURANCA.md` e `/README.md` → devem dar 404.

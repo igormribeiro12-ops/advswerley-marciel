@@ -1,15 +1,9 @@
 'use strict';
 (function () {
-  var MAPS_URL = '';
-
   var $ = function (id) { return document.getElementById(id); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
   $('ano').textContent = new Date().getFullYear();
-
-  if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//.test(MAPS_URL)) {
-    $$('.js-map').forEach(function (a) { a.href = MAPS_URL; });
-  }
 
   var header = $('top');
   var onScroll = function () { header.classList.toggle('solid', window.scrollY > 40); };

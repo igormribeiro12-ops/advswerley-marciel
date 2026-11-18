@@ -109,10 +109,6 @@ header.solid{background:rgba(13,13,14,.94);backdrop-filter:blur(12px);-webkit-ba
 .principle h3{font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft)}
 .principle p{margin-top:22px;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.6rem);font-weight:300;line-height:1.42;color:rgba(246,244,239,.9)}
 .principle-wide{grid-column:1/-1}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 48px;margin-top:28px}
-.values div{padding-top:20px;border-top:1px solid rgba(246,244,239,.08)}
-.values dt{font-family:var(--serif);font-size:1.4rem;font-weight:300;color:rgba(246,244,239,.92)}
-.values dd{margin-top:6px;font-size:.92rem;line-height:1.6;color:rgba(246,244,239,.6)}
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .areas{display:grid;grid-template-columns:repeat(2,1fr);margin-top:64px;border-top:1px solid var(--sand);counter-reset:a}
 .area{display:grid;grid-template-columns:64px 1fr;align-content:start;padding:38px 30px 38px 0;border-bottom:1px solid var(--sand);counter-increment:a}
@@ -182,7 +178,6 @@ footer{background:var(--ink);color:var(--paper);padding:88px 0 36px}
   .about-img{max-width:560px}
   .showcase{aspect-ratio:4/3}
   .principles{grid-template-columns:1fr}
-  .values{grid-template-columns:1fr 1fr}
   .location{grid-template-columns:1fr}
   .f-top{grid-template-columns:1fr 1fr}
   .f-top>div:first-child{grid-column:1/-1}
@@ -195,7 +190,7 @@ footer{background:var(--ink);color:var(--paper);padding:88px 0 36px}
   .hero h1 .sub::before{width:32px}
   .brand-logo-lg{height:84px}
   .wa-float{right:18px;bottom:18px;width:56px;height:56px}
-  .areas,.values{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr}
   .principle{padding:40px 24px 32px}
   .principle::before{left:24px}
   .area,.area:nth-child(odd),.area:nth-child(even){grid-template-columns:44px 1fr;padding:30px 0;border-right:0}

@@ -48,7 +48,7 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 - `.gitignore` impede subir `.env`, chaves e arquivos de sistema.
 
 ## Configuração (único lugar)
-- WhatsApp: links `wa.me/5594992534390` no `public/index.html`.
+- WhatsApp: links `wa.me/5594992573901` no `public/index.html`.
 - Mapa: link `maps.app.goo.gl` no `public/index.html` (seção Localização) e no JSON-LD.
 
 ## Checklist após publicar

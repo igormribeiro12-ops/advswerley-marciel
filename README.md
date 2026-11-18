@@ -23,7 +23,7 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 ## Configuração
 
-- **WhatsApp**: número `5594992534390` nos links `wa.me` do `index.html` (botão flutuante e coluna de contato do rodapé).
+- **WhatsApp**: número `5594992534390` nos links `wa.me` do `index.html` (botão flutuante; a mensagem pronta fica no parâmetro `text`).
 - **Mapa**: link do Google Maps (`https://maps.app.goo.gl/GFBWAK5RQNuDRz9u6`) nos dois botões da seção Localização e no JSON-LD (`hasMap`).
 - **Logo**: `public/assets/img/logo.svg` (logo completa, clara, para fundo escuro), `rubrica.svg` (só a rubrica, usada de fundo no topo) e `public/favicon.svg`.
 
@@ -34,7 +34,8 @@ O `?v=2` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os 
 ## SEO
 
 - Palavras-chave locais (advogado / advocacia / assessoria jurídica + Canaã dos Carajás – PA) no `<title>`, na descrição, nos textos e nos `alt` das fotos.
-- Dados estruturados (JSON-LD `LegalService`) no `<head>`: nome, endereço, telefone, horário e Instagram. Se algum dado mudar, atualizar ali também.
+- Dados estruturados (JSON-LD `LegalService`) no `<head>`: nome, endereço, telefone, horário, Instagram, áreas de atuação e palavras-chave. Se algum dado mudar, atualizar ali também.
+- `<meta name="keywords">` e `geo.*` no `<head>` (invisíveis para o visitante). O Google não usa a meta keywords para ranquear; o que pesa é título, descrição, textos e JSON-LD.
 - `canonical`, `og:image`, `robots.txt` e `sitemap.xml` usam `https://advswerley-marciel.vercel.app`. Ao ativar domínio próprio, trocar esse endereço em todos os arquivos de `public/` e atualizar o `<lastmod>` do sitemap.
 - Fotos em WebP; `fachada-noite.jpg` fica só como imagem de compartilhamento (WhatsApp/redes).
 

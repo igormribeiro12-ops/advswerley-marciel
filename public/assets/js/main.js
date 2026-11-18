@@ -5,12 +5,12 @@
 
   $('ano').textContent = new Date().getFullYear();
 
-  var header = $('top');
+  var header = document.querySelector('header');
   var onScroll = function () { header.classList.toggle('solid', window.scrollY > 40); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  var burger = $('burger'), menu = $('menu');
+  var burger = header.querySelector('button'), menu = $('menu');
   var setMenu = function (open) {
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
@@ -23,36 +23,22 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 }) : null;
-  $$('main section:not(.hero) .wrap > :not(.principles):not(.areas), .principle, .area').forEach(function (el, i) {
+  $$('main section:not(.hero) .wrap > :not(.principles):not(.areas), .principles > div, details').forEach(function (el, i) {
     if (!io || el.getBoundingClientRect().top < window.innerHeight) return el.classList.add('in');
     el.classList.add('reveal');
     el.style.transitionDelay = (i % 4) * 90 + 'ms';
     io.observe(el);
   });
 
-  var lastFocus = null;
-  var openModal = function (id) {
-    var m = $('m-' + id);
-    if (!m) return;
-    lastFocus = document.activeElement;
-    m.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    m.querySelector('.close').focus();
-  };
-  var closeModals = function () {
-    var open = $$('.modal.open');
-    if (!open.length) return;
-    open.forEach(function (m) { m.classList.remove('open'); });
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  };
   $$('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); openModal(b.getAttribute('data-open')); });
+    b.addEventListener('click', function () { $('m-' + b.getAttribute('data-open')).showModal(); });
   });
-  $$('.modal').forEach(function (m) {
-    m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('close')) closeModals(); });
+  $$('dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      var r = d.getBoundingClientRect();
+      if (e.target !== d ? e.target.tagName === 'BUTTON' : e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
 
   $$('.car').forEach(function (fig) {
     var slides = fig.querySelectorAll('img'), caps = fig.querySelectorAll('figcaption span');

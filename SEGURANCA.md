@@ -7,7 +7,8 @@ Documento interno. Não é publicado: só a pasta `public/` vai para o site.
 - **Só a pasta `public/` é publicada** (`outputDirectory` no `vercel.json`). README, este documento e arquivos de configuração nunca chegam ao site.
 - **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `public/assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
 - **Código-fonte enxuto**: sem comentários, anotações internas ou dados de configuração visíveis no HTML/CSS/JS publicados.
-- **HTML mínimo**: o HTML tem só conteúdo. Animações de entrada são aplicadas pelo JS (sem JS, o conteúdo aparece normalmente); elementos decorativos (selo OAB, "Role", marcador do mapa, ícone do menu, ícones do rodapé, numeração) são CSS; os botões do carrossel são criados pelo JS.
+- **HTML mínimo**: o HTML tem só o conteúdo que o Google precisa ler (textos, títulos, fotos com descrição, links). Sem classes utilitárias nem `div`s de enfeite: o CSS localiza os elementos pela estrutura. Tudo o que é decorativo está no CSS: rótulos dourados acima dos títulos, títulos das colunas do rodapé, "Horário", "Atendimento", "Estacionamento", "Produzido por", selo OAB, "Role", marcador e foto do mapa, ícone do WhatsApp, ícones do rodapé, ícone do menu, "×" das janelas e numeração das áreas. Animações de entrada são aplicadas pelo JS (sem JS, o conteúdo aparece normalmente); os botões do carrossel são criados pelo JS.
+- **Janelas (Privacidade/Termos)** usam o `<dialog>` nativo do navegador: foco, tecla Esc e bloqueio de rolagem sem código extra.
 
 ## Content Security Policy (CSP)
 Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reserva:

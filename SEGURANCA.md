@@ -33,6 +33,7 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 | X-DNS-Prefetch-Control: off | Navegador não consulta domínios externos antes do clique |
 | Cross-Origin-Opener/Resource-Policy | Isolamento contra ataques entre abas/sites |
 | Cache-Control | Fontes e imagens em cache; CSS/JS sempre revalidados (mudanças aparecem na hora) |
+| Access-Control-Allow-Origin | Só o próprio domínio (a Vercel colocava `*` por padrão) |
 
 ## Contato (LGPD)
 - **Sem formulário**: o site não coleta nem envia dados pessoais.
@@ -65,3 +66,8 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 - Cabeçalhos de segurança ativos no site publicado; HTTP redireciona para HTTPS (308); `TRACE` recusado (405).
 - Página carregada com monitor de violações de CSP: **zero bloqueios e zero erros de JS**; todas as imagens carregam.
 - Fotos sem EXIF/GPS; repositório privado; nenhum segredo no histórico do Git.
+
+## Auditoria (25/11/2026) — detalhes em `AUDITORIA.md`
+- Nenhuma dependência, segredo, source map, backup ou arquivo interno publicado; histórico do Git sem chaves.
+- Teste em Chrome sem interface (celular 390px, tablet 820px, desktop 1440px): zero erros de JS, zero violações de CSP, nenhuma imagem quebrada, nenhum estouro horizontal.
+- Menu do celular fechado não recebe mais foco pelo Tab; Esc fecha o menu.

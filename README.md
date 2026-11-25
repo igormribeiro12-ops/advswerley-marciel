@@ -29,15 +29,19 @@ SEGURANCA.md             ← proteções aplicadas e checklist pós-publicação
 
 ## Cache
 
-O `?v=3` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os navegadores a baixar a versão atual. Hoje CSS/JS são sempre revalidados; se algum visitante ainda vir o visual antigo, basta aumentar o número (`?v=4`). Como o CSS localiza os elementos pela estrutura do HTML, sempre que mudar o HTML suba esse número junto.
+O `?v=4` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os navegadores a baixar a versão atual. Hoje CSS/JS são sempre revalidados; se algum visitante ainda vir o visual antigo, basta aumentar o número (`?v=5`). Como o CSS localiza os elementos pela estrutura do HTML, sempre que mudar o HTML suba esse número junto.
 
 ## SEO
 
 - Palavras-chave locais (advogado / advocacia / assessoria jurídica + Canaã dos Carajás – PA) no `<title>`, na descrição, nos textos e nos `alt` das fotos.
-- Dados estruturados (JSON-LD `LegalService`) no `<head>`: nome, endereço, telefone, horário, Instagram, áreas de atuação e palavras-chave. Se algum dado mudar, atualizar ali também.
-- `<meta name="keywords">` e `geo.*` no `<head>` (invisíveis para o visitante). O Google não usa a meta keywords para ranquear; o que pesa é título, descrição, textos e JSON-LD.
+- Dados estruturados (JSON-LD `@graph`) no `<head>`: `WebSite`, `WebPage`, `LegalService` (nome, endereço, telefone, e-mail, horário, Instagram, mapa, áreas) e `Person` (Dr. Werley Maciel, OAB/PA 21.915). Só dados que aparecem no site; se algum mudar, atualizar ali também.
+- Open Graph + Twitter Card completos (título, descrição, URL e imagem 1200×630 `og-fachada.jpg`) para a prévia no WhatsApp e nas redes.
+- Sem `<meta name="keywords">` (o Google ignora e listas longas são sinal de spam para o Bing). `geo.*` mantidas.
+- `sitemap.xml` com as fotos principais (sitemap de imagens).
 - `canonical`, `og:image`, JSON-LD, `robots.txt`, `sitemap.xml` e `security.txt` usam `https://werleymarcieladvocacia.com`. Se o domínio mudar, trocar esse endereço em todos os arquivos de `public/` e atualizar o `<lastmod>` do sitemap.
-- Fotos em WebP; `fachada-noite.jpg` fica só como imagem de compartilhamento (WhatsApp/redes).
+- Fotos em WebP com `width`/`height` no HTML (evita a página "pular" ao carregar); `og-fachada.jpg` é só a imagem de compartilhamento.
+- Os textos em elementos vizinhos (título, menu, legendas) são separados por espaço no HTML, para o Google ler "Werley Maciel" e não "WerleyMaciel".
+- Relatório completo da auditoria: `AUDITORIA.md`.
 
 ## Rodar localmente
 

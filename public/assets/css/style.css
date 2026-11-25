@@ -4,7 +4,7 @@
 :root{
   --ink:#0d0d0e;--graphite:#151517;--coal:#1e1e21;
   --paper:#f6f4ef;--bone:#ebe7de;--sand:#d9d3c6;
-  --stone:#8d887e;--muted:#5b574f;
+  --stone:#69645b;--muted:#5b574f;
   --gold:#b39262;--gold-soft:#cfb68c;--gold-deep:#7a5f35;
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 body:has(dialog[open]){overflow:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
 
@@ -193,14 +193,17 @@ footer{background:var(--ink);color:var(--paper);padding:88px 0 36px}
 .f-top>:nth-child(2) a:hover::before{background:var(--ink)}
 .f-top>:nth-child(2) a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 .f-top>:nth-child(2) p{width:100%;margin-top:14px;font-size:.92rem;color:rgba(246,244,239,.82)}
-.f-top>:nth-child(2) p::before{content:"Horário";display:block;margin-bottom:3px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,244,239,.42)}
+.f-top>:nth-child(2) p::before{content:"Horário";display:block;margin-bottom:3px;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,244,239,.6)}
 .f-top button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .f-top nav a,.f-top>:last-child>*{display:block;font-size:.9rem;color:rgba(246,244,239,.7);margin-bottom:10px}
 .f-top nav a:hover,.f-top button:hover{color:var(--gold-soft)}
+.f-top nav a:focus-visible,.f-top button:focus-visible,#menu a:focus-visible,.btn:focus-visible,header button:focus-visible,.brand:focus-visible,.car-dots button:focus-visible,dialog button:focus-visible,.f-bottom a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+.location .btn:focus-visible{outline-color:var(--gold-deep)}
 .oab{position:relative;padding:36px max(0px,100% - 954px) 36px 74px;border-bottom:1px solid rgba(246,244,239,.1);font-size:.8rem;line-height:1.75;color:rgba(246,244,239,.5)}
 .oab::before{content:"OAB";position:absolute;left:0;top:36px;width:52px;height:52px;border:1px solid rgba(179,146,98,.5);display:grid;place-items:center;font-family:var(--serif);font-size:.95rem;letter-spacing:.12em;color:var(--gold-soft)}
 .oab b{color:rgba(246,244,239,.78);font-weight:500}
-.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:.74rem;color:rgba(246,244,239,.4)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:.74rem;color:rgba(246,244,239,.6)}
+.f-bottom>a{padding:6px 0}
 .credit{display:flex;align-items:center;gap:14px;letter-spacing:.18em;text-transform:uppercase;font-size:.62rem}
 .credit::before{content:"Produzido por"}
 .credit img{width:92px;height:auto;aspect-ratio:360/164}
@@ -220,8 +223,8 @@ dialog button::before{content:"×"}
 
 @media (max-width:1020px){
   section{padding:96px 0}
-  #menu{position:fixed;inset:80px 0 auto;flex-direction:column;align-items:flex-start;gap:0;background:var(--ink);padding:12px 28px 32px;border-bottom:1px solid rgba(246,244,239,.1);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s}
-  #menu.open{opacity:1;transform:none;pointer-events:auto}
+  #menu{position:fixed;inset:80px 0 auto;flex-direction:column;align-items:flex-start;gap:0;background:var(--ink);padding:12px 28px 32px;border-bottom:1px solid rgba(246,244,239,.1);transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:.3s}
+  #menu.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
   #menu a{padding:16px 0;width:100%;border-bottom:1px solid rgba(246,244,239,.07);font-size:.74rem}
   #menu a:last-child{border:0;padding:16px 0}
   header button{display:block}

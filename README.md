@@ -36,7 +36,7 @@ O `?v=3` em `style.css` e `main.js` (no `index.html` e no `404.html`) força os 
 - Palavras-chave locais (advogado / advocacia / assessoria jurídica + Canaã dos Carajás – PA) no `<title>`, na descrição, nos textos e nos `alt` das fotos.
 - Dados estruturados (JSON-LD `LegalService`) no `<head>`: nome, endereço, telefone, horário, Instagram, áreas de atuação e palavras-chave. Se algum dado mudar, atualizar ali também.
 - `<meta name="keywords">` e `geo.*` no `<head>` (invisíveis para o visitante). O Google não usa a meta keywords para ranquear; o que pesa é título, descrição, textos e JSON-LD.
-- `canonical`, `og:image`, `robots.txt` e `sitemap.xml` usam `https://advswerley-marciel.vercel.app`. Ao ativar domínio próprio, trocar esse endereço em todos os arquivos de `public/` e atualizar o `<lastmod>` do sitemap.
+- `canonical`, `og:image`, JSON-LD, `robots.txt`, `sitemap.xml` e `security.txt` usam `https://werleymarcieladvocacia.com`. Se o domínio mudar, trocar esse endereço em todos os arquivos de `public/` e atualizar o `<lastmod>` do sitemap.
 - Fotos em WebP; `fachada-noite.jpg` fica só como imagem de compartilhamento (WhatsApp/redes).
 
 ## Rodar localmente
@@ -46,6 +46,10 @@ python3 -m http.server 8000 -d public
 ```
 
 Abrir http://localhost:8000. Os cabeçalhos do `vercel.json` só valem na Vercel; a CSP também está na `<meta>` do HTML.
+
+## Domínio
+
+`werleymarcieladvocacia.com` foi comprado na Hostinger, mas o site roda na Vercel: no DNS da Hostinger, o registro `A` de `@` aponta para a Vercel e `www` é um `CNAME` para a Vercel (que redireciona o `www` para o domínio sem `www`). Não subir o site pela Hostinger.
 
 ## Publicação
 

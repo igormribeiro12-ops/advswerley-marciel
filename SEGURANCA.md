@@ -57,7 +57,7 @@ Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reser
 2. Testar em https://securityheaders.com e https://observatory.mozilla.org (meta: nota A/A+).
 3. Ativar **autenticação em dois fatores** no GitHub e na Vercel.
 4. Manter o repositório **privado** (já está).
-5. Ao ativar domínio próprio, trocar `advswerley-marciel.vercel.app` em todos os arquivos de `public/` (ver README); conferir o e-mail em `public/.well-known/security.txt`.
+5. Domínio próprio ativo: `werleymarcieladvocacia.com` (DNS na Hostinger apontando para a Vercel). Se mudar de domínio, trocar o endereço em todos os arquivos de `public/` (ver README).
 6. Renovar a data `Expires` do `security.txt` todo ano (vence em 16/11/2027).
 7. Nunca colocar senhas ou chaves em nenhum arquivo do projeto.
 

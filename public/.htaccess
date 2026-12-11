@@ -20,7 +20,11 @@ AddType "application/json; charset=utf-8" .json
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteCond %{REQUEST_FILENAME} ^(.+)\.html$
   RewriteCond %1.md -f
-  RewriteRule ^(.*)\.html$ $1.md [L]
+  RewriteRule ^(.*)\.html$ $1.md [T=text/markdown,L]
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.md -f
+  RewriteRule ^(.+?)/?$ $1.md [T=text/markdown,L]
 
   # URLs sem .html (ex.: /404 serve /404.html), sem redirecionar
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -53,6 +57,9 @@ AddType "application/json; charset=utf-8" .json
   <FilesMatch "\.(html|md)$">
     Header merge Vary "Accept"
   </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#\.md$# || (%{HTTP_ACCEPT} =~ m#text/markdown#i && %{REQUEST_URI} =~ m#^/(public/)?(index|sobre|contato|termos|privacidade)?(\.(html|md))?/?$#)">
+    Header always set Content-Type "text/markdown; charset=utf-8"
+  </If>
   # Recursos para agentes (RFC 8288)
   <If "%{REQUEST_URI} =~ m#^/(public/)?(index\.(html|md))?$#">
     Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </sitemap.xml>; rel="sitemap"; type="application/xml"'

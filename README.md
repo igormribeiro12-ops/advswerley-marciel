@@ -69,4 +69,4 @@ Abrir http://localhost:8000. Os cabeçalhos do `vercel.json` só valem na Vercel
 
 ## Domínio e publicação
 
-`werleymarcieladvocacia.com` está na Hostinger, que publica automaticamente cada push na `main` deste repositório. O `public_html` do servidor tem um `.htaccess` próprio (fora do Git) que manda todas as URLs para a pasta `public/`: não apagar. O `vercel.json` ficou da hospedagem anterior na Vercel e não vale na Hostinger (lá quem define os cabeçalhos é o `public/.htaccess`).
+`werleymarcieladvocacia.com` está na Hostinger, que publica automaticamente cada push na `main` deste repositório. O `.htaccess` da raiz do repositório manda todas as URLs para a pasta `public/`: não apagar (o deploy da Hostinger apaga do servidor o que não está no Git). O `vercel.json` ficou da hospedagem anterior na Vercel e não vale na Hostinger (lá quem define os cabeçalhos é o `public/.htaccess`).

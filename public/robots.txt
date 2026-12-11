@@ -1,4 +1,7 @@
+# Preferências de uso do conteúdo (https://contentsignals.org/)
+# search: indexação e resultados de busca | ai-input: respostas de IA em tempo real | ai-train: treinamento de modelos
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://werleymarcieladvocacia.com/sitemap.xml

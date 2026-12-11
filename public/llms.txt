@@ -1,0 +1,31 @@
+# Werley Maciel Advocacia & Assessoria
+
+> Escritório de advocacia e assessoria jurídica com sede própria em Canaã dos Carajás – PA, Brasil. Responsável: Dr. Werley Maciel (OAB/PA 21.915). Atua em direito civil, trabalhista, família e sucessões, criminal, previdenciário, empresarial e imobiliário.
+
+O site é institucional e informativo (Provimento nº 205/2021 do Conselho Federal da OAB): não oferece consulta jurídica on-line nem tem formulários. O contato é feito pelos canais oficiais abaixo. Cada página também está disponível em Markdown: acrescente `.md` ao endereço ou envie `Accept: text/markdown`.
+
+- Telefone e WhatsApp: +55 94 99257-3901 (https://wa.me/5594992573901)
+- E-mail: wmadvocaciaassessoria@gmail.com
+- Endereço: Av. Carajás, nº 196, Qd. 28, Lt. 08, Vale dos Sonhos, Canaã dos Carajás/PA, CEP 68350-373
+- Horário: segunda a sexta, 08:00–12:00 e 14:00–18:00 (UTC−3)
+
+## Páginas
+
+- [Início](https://werleymarcieladvocacia.com/index.md): apresentação do escritório, estrutura, áreas de atuação e localização
+- [Sobre o escritório](https://werleymarcieladvocacia.com/sobre.md): responsável técnico, missão, visão e valores
+- [Contato](https://werleymarcieladvocacia.com/contato.md): telefone, WhatsApp, e-mail, Instagram, endereço e horário
+
+## Áreas de atuação
+
+- [Direito Civil, Trabalhista, Família e Sucessões, Criminal, Previdenciário, Empresarial e Imobiliário](https://werleymarcieladvocacia.com/index.md): o que cada área abrange
+
+## Ferramentas para agentes
+
+- [MCP Server Card](https://werleymarcieladvocacia.com/.well-known/mcp/server-card.json): servidor MCP somente leitura em https://werleymarcieladvocacia.com/mcp (informações do escritório, áreas de atuação, link de WhatsApp)
+- A página inicial registra as mesmas ferramentas via WebMCP (`navigator.modelContext`) para agentes no navegador.
+
+## Optional
+
+- [Termos de Uso](https://werleymarcieladvocacia.com/termos.md)
+- [Política de Privacidade](https://werleymarcieladvocacia.com/privacidade.md)
+- [Instagram](https://www.instagram.com/werleymaciel.advocacia/)

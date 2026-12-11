@@ -3,12 +3,13 @@
 Documento interno. Não é publicado: só a pasta `public/` vai para o site.
 
 ## Arquitetura
-- **Site 100% estático**: sem banco de dados, sem servidor, sem painel de login. Elimina SQL injection, invasão de painel e vazamento de banco.
+- **Site estático**: sem banco de dados, sem painel de login. Elimina SQL injection, invasão de painel e vazamento de banco.
+- **Única parte dinâmica: `public/mcp.php`** (servidor MCP para agentes de IA em `/mcp`). Só responde JSON-RPC por POST, com dados fixos já públicos no site; não lê nem grava arquivos, não usa banco, não guarda o que recebe, não tem segredos. Corpo limitado a 64 KB e no máximo 20 mensagens por lote; erros do PHP não são exibidos.
 - **Só a pasta `public/` é publicada** (`outputDirectory` no `vercel.json`). README, este documento e arquivos de configuração nunca chegam ao site.
 - **Zero dependências e zero terceiros**: nenhuma biblioteca, CDN ou Google Fonts. As fontes ficam em `public/assets/fonts/`. O navegador do visitante só conversa com o próprio domínio (nenhum IP de visitante é enviado ao Google — ponto a favor na LGPD).
 - **Código-fonte enxuto**: sem comentários, anotações internas ou dados de configuração visíveis no HTML/CSS/JS publicados.
 - **HTML mínimo**: o HTML tem só o conteúdo que o Google precisa ler (textos, títulos, fotos com descrição, links). Sem classes utilitárias nem `div`s de enfeite: o CSS localiza os elementos pela estrutura. Tudo o que é decorativo está no CSS: rótulos dourados acima dos títulos, títulos das colunas do rodapé, "Horário", "Atendimento", "Estacionamento", "Produzido por", selo OAB, "Role", marcador e foto do mapa, ícone do WhatsApp, ícones do rodapé, ícone do menu, "×" das janelas e numeração das áreas. Animações de entrada são aplicadas pelo JS (sem JS, o conteúdo aparece normalmente); os botões do carrossel são criados pelo JS.
-- **Janelas (Privacidade/Termos)** usam o `<dialog>` nativo do navegador: foco, tecla Esc e bloqueio de rolagem sem código extra.
+- **Privacidade e Termos** são páginas próprias (`/privacidade`, `/termos`), junto com `/sobre` e `/contato`.
 
 ## Content Security Policy (CSP)
 Definida no cabeçalho (`vercel.json`) e repetida na `<meta>` do HTML como reserva:

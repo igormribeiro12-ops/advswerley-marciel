@@ -1,12 +1,26 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Markdown para agentes de IA (o mesmo conteúdo das páginas, em texto)
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+AddType "application/json; charset=utf-8" .json
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
   # Força HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Servidor MCP (somente leitura): /mcp
+  RewriteRule ^mcp/?$ mcp.php [L]
+
+  # Accept: text/markdown -> versão .md da página (ex.: / -> index.md, /sobre -> sobre.md)
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} ^(.+)\.html$
+  RewriteCond %1.md -f
+  RewriteRule ^(.*)\.html$ $1.md [L]
 
   # URLs sem .html (ex.: /404 serve /404.html), sem redirecionar
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -34,6 +48,17 @@ ErrorDocument 404 /404.html
   </If>
   <If "%{REQUEST_URI} =~ m#^/assets/img/#">
     Header set Cache-Control "public, max-age=2592000"
+  </If>
+  # A mesma URL responde HTML ou Markdown conforme o Accept
+  <FilesMatch "\.(html|md)$">
+    Header merge Vary "Accept"
+  </FilesMatch>
+  # Recursos para agentes (RFC 8288)
+  <If "%{REQUEST_URI} =~ m#^/(public/)?(index\.(html|md))?$#">
+    Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </sitemap.xml>; rel="sitemap"; type="application/xml"'
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/(public/)?(sobre|contato|termos|privacidade)(\.(html|md))?/?$#">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain"'
   </If>
   <If "%{REQUEST_URI} == '/.well-known/security.txt'">
     Header set Content-Type "text/plain; charset=utf-8"

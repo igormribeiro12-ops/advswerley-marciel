@@ -1,12 +1,83 @@
 'use strict';
 (function () {
+  var mc = [document.modelContext, navigator.modelContext].filter(function (c, i, a) {
+    return c && typeof c.registerTool === 'function' && a.indexOf(c) === i;
+  });
+  if (!mc.length) return;
+
+  var site = 'https://werleymarcieladvocacia.com';
+  var phone = '5594992573901';
+  var office = {
+    name: 'Werley Maciel Advocacia & Assessoria',
+    type: 'Escritório de advocacia (LegalService)',
+    lawyer: 'Dr. Werley Maciel',
+    oab: 'OAB/PA 21.915',
+    phone: '+55 94 99257-3901',
+    whatsapp: 'https://wa.me/' + phone,
+    email: 'wmadvocaciaassessoria@gmail.com',
+    instagram: 'https://www.instagram.com/werleymaciel.advocacia/',
+    address: 'Av. Carajás, nº 196, Qd. 28, Lt. 08, Vale dos Sonhos, Canaã dos Carajás/PA, CEP 68350-373, Brasil',
+    map: 'https://maps.app.goo.gl/GFBWAK5RQNuDRz9u6',
+    hours: 'Segunda a sexta, 08:00–12:00 e 14:00–18:00 (horário de Brasília, UTC−3)',
+    parking: 'Estacionamento próprio',
+    pages: { about: site + '/sobre', contact: site + '/contato', terms: site + '/termos', privacy: site + '/privacidade' },
+    notice: 'Conteúdo informativo. Não constitui consulta jurídica; o envio de mensagem não estabelece relação cliente-advogado.'
+  };
+  var areas = [
+    ['Direito Civil', 'Contratos, indenizações por danos materiais e morais, cobranças e execuções, relações de consumo, mediação e acordos.'],
+    ['Direito Trabalhista', 'Verbas rescisórias, FGTS, vínculo empregatício, horas extras, acidente de trabalho, assédio moral, audiências e acordos.'],
+    ['Direito de Família e Sucessões', 'Divórcio, guarda e convivência, pensão alimentícia, união estável, inventário, testamentos e planejamento sucessório.'],
+    ['Direito Criminal', 'Inquéritos e depoimentos, audiências de custódia, liberdade provisória e habeas corpus, defesa em ações penais, recursos e execução penal.'],
+    ['Direito Previdenciário', 'Aposentadorias, auxílio-doença, aposentadoria por invalidez, pensão por morte, BPC/LOAS, salário-maternidade e revisões do INSS.'],
+    ['Direito Empresarial', 'Contratos empresariais, abertura e alteração de empresas, questões societárias, recuperação de créditos e consultoria preventiva.'],
+    ['Direito Imobiliário', 'Compra e venda, análise documental de imóveis, locação e despejo, regularização e registro, usucapião e distratos.']
+  ];
+  var fold = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var out = function (data) { return { content: [{ type: 'text', text: JSON.stringify(data) }] }; };
+  var ro = { readOnlyHint: true };
+
+  var tools = [{
+    name: 'get_office_info',
+    description: 'Get contact details, address, opening hours and responsible lawyer of Werley Maciel Advocacia, a law firm in Canaã dos Carajás, Pará, Brazil.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: ro,
+    execute: function () { return out(office); }
+  }, {
+    name: 'list_practice_areas',
+    description: 'List the legal practice areas of Werley Maciel Advocacia (civil, labor, family and inheritance, criminal, social security, business, real estate). Optionally filter by a keyword in Portuguese or English area name.',
+    inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Optional keyword to filter areas, e.g. "trabalhista" or "família".' } } },
+    annotations: ro,
+    execute: function (input) {
+      var q = fold(input && input.query);
+      var list = areas.filter(function (a) { return !q || fold(a[0] + ' ' + a[1]).indexOf(q) !== -1; })
+        .map(function (a) { return { area: a[0], summary: a[1] }; });
+      return out({ areas: list, details: site + '/#atuacao', notice: office.notice });
+    }
+  }, {
+    name: 'get_whatsapp_contact_link',
+    description: 'Build a WhatsApp link (wa.me) to contact the Werley Maciel Advocacia office, with an optional pre-filled message. It only returns the link; it does not send anything.',
+    inputSchema: { type: 'object', properties: { message: { type: 'string', maxLength: 500, description: 'Optional message in Portuguese to pre-fill in WhatsApp.' } } },
+    annotations: ro,
+    execute: function (input) {
+      var msg = String((input && input.message) || 'Olá, gostaria de falar com o escritório de advocacia.').slice(0, 500);
+      return out({ url: 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), hours: office.hours, notice: office.notice });
+    }
+  }];
+
+  mc.forEach(function (c) {
+    tools.forEach(function (t) { try { c.registerTool(t); } catch (e) {} });
+  });
+})();
+(function () {
   var $ = function (id) { return document.getElementById(id); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
-  $('ano').textContent = new Date().getFullYear();
+  var ano = $('ano');
+  if (ano) ano.textContent = new Date().getFullYear();
 
   var header = document.querySelector('header');
-  var onScroll = function () { header.classList.toggle('solid', window.scrollY > 40); };
+  var sub = document.body.classList.contains('sub');
+  var onScroll = function () { header.classList.toggle('solid', sub || window.scrollY > 40); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -31,16 +102,6 @@
     el.classList.add('reveal');
     el.style.transitionDelay = (i % 4) * 90 + 'ms';
     io.observe(el);
-  });
-
-  $$('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () { $('m-' + b.getAttribute('data-open')).showModal(); });
-  });
-  $$('dialog').forEach(function (d) {
-    d.addEventListener('click', function (e) {
-      var r = d.getBoundingClientRect();
-      if (e.target !== d ? e.target.tagName === 'BUTTON' : e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
-    });
   });
 
   $$('.car').forEach(function (fig) {

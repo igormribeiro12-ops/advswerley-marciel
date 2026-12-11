@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "werleymarcieladvocacia",
+    "title": "Werley Maciel Advocacia",
+    "version": "1.0.0",
+    "websiteUrl": "https://werleymarcieladvocacia.com/"
+  },
+  "description": "Read-only information about Werley Maciel Advocacia & Assessoria, a law firm in Canaã dos Carajás, Pará, Brazil: contact details, opening hours, address and practice areas. Informational only; not legal advice.",
+  "documentationUrl": "https://werleymarcieladvocacia.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://werleymarcieladvocacia.com/mcp"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://werleymarcieladvocacia.com/mcp" }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false },
+  "tools": [
+    { "name": "get_office_info", "description": "Contact details, address, opening hours and responsible lawyer of the office." },
+    { "name": "list_practice_areas", "description": "Legal practice areas, optionally filtered by keyword." },
+    { "name": "get_whatsapp_contact_link", "description": "WhatsApp link to contact the office, with an optional pre-filled message. Returns the link only." }
+  ]
+}
